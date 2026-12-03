@@ -4,24 +4,8 @@ import ProjectList from "../../components/ProjectList.astro";
 import { projects } from "../../data/projects";
 ---
 
-<BaseLayout title="Work — Vu Truong Giang" description="Research and engineering projects by Vu Truong Giang: AELIA, RiFT, Lattice, 9Router and OpusMC.">
-  <header class="page-intro">
-    <span class="eyebrow">Research / engineering</span>
-    <h1>Work</h1>
-    <p>An overview of the research questions, engineering directions and open-source work that interest me.</p>
-  </header>
-
-  <section class="content-section" aria-labelledby="primary-work">
-    <div class="section-heading">
-      <h2 id="primary-work"><span class="section-index">01 /</span> Research & systems</h2>
-    </div>
-    <ProjectList projects={projects.filter((project) => project.selected)} />
-  </section>
-
-  <section class="content-section" aria-labelledby="other-work">
-    <div class="section-heading">
-      <h2 id="other-work"><span class="section-index">02 /</span> Open source & side projects</h2>
-    </div>
-    <ProjectList projects={projects.filter((project) => !project.selected)} />
-  </section>
+<BaseLayout title="Work — Zang Vu" description="AELIA, Opus Client, an ICPC team notebook and supporting systems: selected research directions, products and engineering by Zang Vu.">
+  <header class="page-intro"><span class="eyebrow">Research questions / things I build</span><h1>Work, with intent.</h1><p>Cognitive research is the long-term direction. These projects connect that ambition with systems engineering, a competitive programming foundation and a few personal interests.</p></header>
+  <section class="content-section" aria-labelledby="primary-work"><div class="section-heading"><div><span class="eyebrow">01 / Main threads</span><h2 id="primary-work">Research. Play. Precision.</h2></div></div><ProjectList projects={projects.filter((project) => project.selected)} /></section>
+  <section class="content-section" aria-labelledby="other-work"><div class="section-heading"><div><span class="eyebrow">02 / Supporting explorations</span><h2 id="other-work">The surrounding systems.</h2></div></div><ProjectList projects={projects.filter((project) => !project.selected)} /></section>
 </BaseLayout>

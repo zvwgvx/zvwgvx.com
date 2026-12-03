@@ -1,59 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { education, practice } from "../data/profile";
 ---
 
-<BaseLayout title="About — Vu Truong Giang" description="About Vu Truong Giang (Zang Vu / @zvwgvx), student researcher in cognitive AI and systems engineering.">
-  <header class="page-intro">
-    <span class="eyebrow">Background / research</span>
-    <h1>About</h1>
-    <p>I'm Vu Truong Giang, also known as Zang Vu or @zvwgvx. I'm an informatics-specialized student based in Ninh Binh, Vietnam, researching autonomous digital entities and building systems software.</p>
-  </header>
-
-  <section class="section-block">
-    <h2>Research direction</h2>
-    <p>My research centers on persistent artificial identity and long-term agency. Through <a href="/work/aelia/">AELIA</a> at SENTIA Lab, I explore cognitive architectures involving perception, autobiographical memory, belief/world/self models, deliberation, affective appraisal, social relationships and Theory of Mind.</p>
-    <p>This is experimental work on computational models of consciousness-like and social behavior, not a claim to have created consciousness.</p>
-  </section>
-
-  <section class="section-block">
-    <h2>Systems & security engineering</h2>
-    <p>My engineering work includes <a href="/work/rift/">RiFT</a>, a research direction in autonomous security assessment and vulnerability discovery under RiFT Research, and <a href="/work/lattice/">Lattice</a>, a research direction in peer-to-peer infrastructure and distributed coordination across heterogeneous systems. I also work on client/runtime performance and infrastructure through <a href="/work/opusmc/">Opus Client</a>.</p>
-  </section>
-
-  <section class="section-block">
-    <h2>Technical background</h2>
-    <p>My tools and areas of work include systems and backend programming, ML/LLM integrations, cognitive agent architectures and security tooling. I use Python, C/C++, Rust, Java, JavaScript and Node.js, together with Linux, Docker, Git and SQLite.</p>
-    <div class="tag-list">
-      <span class="tag">Python</span>
-      <span class="tag">C/C++</span>
-      <span class="tag">Rust</span>
-      <span class="tag">Java</span>
-      <span class="tag">JavaScript</span>
-      <span class="tag">Node.js</span>
-      <span class="tag">PyTorch</span>
-      <span class="tag">Transformers</span>
-      <span class="tag">Linux / Docker</span>
-      <span class="tag">Backend APIs</span>
-      <span class="tag">Networking & P2P</span>
-      <span class="tag">MCP / sandboxing</span>
-    </div>
-  </section>
-
-  <section class="section-block">
-    <h2>Education & distinctions</h2>
-    <p>From 2021 to 2025, I attended Le Hong Phong Secondary School, where I followed a mathematics enrichment program and trained with the mathematics competition team throughout all four years.</p>
-    <p>Since 2025, I have specialized in Informatics at Luong Van Tuy Gifted High School (2025–2028 expected). My competition background spans mathematics, provincial and regional informatics contests, national team selection and ICPC programming.</p>
-    <p>My awards and distinctions are maintained in one shared record, available in the <a href="/cv/">CV</a> and <a href="/updates/">Updates timeline</a>.</p>
-  </section>
-
-  <section class="section-block">
-    <h2>Affiliations</h2>
-    <p><a href="https://sentialab.org" target="_blank" rel="noreferrer">SENTIA Lab ↗</a> — cognitive AI research and systems projects.</p>
-    <p><a href="https://github.com/RiFT-Research" target="_blank" rel="noreferrer">RiFT Research ↗</a> — security and agent tooling under SENTIA Lab.</p>
-  </section>
-
-  <section class="section-block">
-    <h2>Elsewhere</h2>
-    <p>My public handle is <strong>@zvwgvx</strong>. Find my work on <a href="https://github.com/zvwgvx" target="_blank" rel="noreferrer">GitHub ↗</a> and my profile on <a href="https://www.linkedin.com/in/zvwgvx" target="_blank" rel="noreferrer">LinkedIn ↗</a>. My competitive programming profile is <a href="https://codeforces.com/profile/zvwg.vx" target="_blank" rel="noreferrer">Codeforces @zvwg.vx ↗</a>.</p>
-  </section>
+<BaseLayout title="About — Zang Vu" description="Zang Vu / zvwgvx: an Informatics student working toward cognitive research, with interests in identity, memory, systems and competitive programming.">
+  <header class="page-intro"><span class="eyebrow">A person, not just a project list</span><h1>Hi, I’m Zang.</h1><p>Also Jiang, or <strong>zvwgvx</strong> online. I’m an Informatics student in Vietnam, a builder by habit, and someone who keeps coming back to a question: how does a mind become itself?</p></header>
+  <section class="section-block"><h2>The main thread: cognitive research</h2><p>My long-term goal is to become a <strong>cognitive researcher</strong>. I’m drawn to cognition, persistent identity, memory, affect and the models that let an entity understand itself, its world and other people.</p><p><a href="/work/aelia/">AELIA</a> at SENTIA Lab is my flagship research direction. I explore how an artificial entity might develop continuity over time: autobiographical memory, beliefs, self and world models, affective appraisal and social relationships. These are experimental computational models, not claims of consciousness.</p><p>Engineering matters to me because it gives abstract questions somewhere to live. <a href="/work/lattice/">Lattice</a> is another part of that curiosity, focused on peer-to-peer infrastructure and distributed coordination.</p></section>
+  <section class="section-block"><h2>Learning to think precisely</h2><p>Mathematics and competitive programming are part of my foundation. I enjoy the space between an elegant idea and an implementation that actually works under pressure.</p><p>My <a href="/work/icpc-notebook/">ICPC team notebook</a> was prepared for the 2025 Vietnam National Contest. Academic awards, contest results and the Codeforces Expert distinction are preserved in the <a href="/cv/#honors">full honors record</a>.</p>{education.map((entry) => <div class="cv-entry"><span class="cv-key">{entry.period}</span><div class="cv-value"><strong>{entry.school}</strong><p>{entry.detail}</p><p>{entry.note}</p></div></div>)}</section>
+  <section class="section-block"><h2>What I work with</h2><p>I use different tools for different questions: contest implementations, agent experiments, infrastructure and interactive clients. My technical practice keeps evolving with the work.</p>{practice.map((group) => <div class="cv-entry"><span class="cv-key">{group.context}</span><div class="cv-value"><strong>{group.title}</strong><p>{group.tools.join(" · ")}</p></div></div>)}</section>
+  <section class="section-block"><h2>Outside the main thread</h2><p>Minecraft is the only game I play — mostly competitive ranked Bedwars and Bedfight, with occasional relaxed play on modern servers. That interest led me to <a href="/work/opusmc/">Opus Client</a>, where I can turn the experience of being a player into client and runtime engineering. I also want to explore AI-assisted modules as a future direction.</p><p>Security research and CTFs are side interests. Through <a href="/work/rift/">RiFT</a>, I explore program analysis and AI-assisted tools in ethical, controlled and explicitly authorized environments.</p><p>Crypto trading and lawful mining are my primary side income, helping fund the research and projects I care about. Scholarships and competition prizes are a welcome bonus rather than something I count on.</p></section>
+  <section class="section-block"><h2>People & places</h2><div class="inline-links"><a href="https://sentialab.org" target="_blank" rel="noreferrer">SENTIA Lab ↗</a><a href="https://github.com/opusclient" target="_blank" rel="noreferrer">Opus Client ↗</a><a href="https://github.com/RiFT-Research" target="_blank" rel="noreferrer">RiFT Research ↗</a></div></section>
+  <section class="section-block"><h2>Compare notes</h2><p>For a conversation about cognition, thoughtful engineering or an interesting question, reach me at <a href="mailto:zvwgvx@gmail.com">zvwgvx@gmail.com</a>.</p><div class="inline-links"><a href="https://github.com/zvwgvx" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/zvwgvx" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://codeforces.com/profile/zvwg.vx" target="_blank" rel="noreferrer">Codeforces @zvwg.vx ↗</a><a href="/cv/">Formal CV ↗</a></div></section>
 </BaseLayout>

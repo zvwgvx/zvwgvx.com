@@ -1,0 +1,53 @@
+---
+import { createFlowParticles, deformParticle } from "../scripts/particle-field";
+
+const cy = Math.cos(-0.14), sy = Math.sin(-0.14);
+const cx = Math.cos(-0.10), sx = Math.sin(-0.10);
+const cz = Math.cos(-0.05), sz = Math.sin(-0.05);
+
+const dots = createFlowParticles(680).map((particle) => {
+  const point = deformParticle(particle, 0);
+  const wx = point.x * 2.35;
+  const wy = point.y * 2.35;
+  const wz = point.z * 2.35;
+  const x = wx * cy + wz * sy;
+  const z = -wx * sy + wz * cy;
+  const y = wy * cx - z * sx;
+  const depth = wy * sx + z * cx;
+  const scale = 6.4 / (6.4 - depth);
+  const proximity = Math.max(0, Math.min(1, (depth + 1.2) / 2.4));
+  const sx2d = 800 + (x * cz - y * sz) * 238 * scale;
+  const sy2d = 450 + (x * sz + y * cz) * 238 * scale;
+  const copyDist = Math.hypot((sx2d - 340) / 380, (sy2d - 450) / 290);
+  const copyT = Math.max(0, Math.min(1, (copyDist - 0.32) / 1.06));
+  const readability = 0.56 + 0.44 * (copyT * copyT * (3 - 2 * copyT));
+  return {
+    x: sx2d,
+    y: sy2d,
+    r: (0.48 + proximity * 0.68) * scale,
+    opacity: (0.18 + Math.pow(proximity, 1.05) * 0.78) * readability,
+  };
+}).sort((a, b) => a.r - b.r);
+---
+
+<div class="neural-sculpture" aria-hidden="true" data-neural-sculpture data-renderer="svg" data-motion="paused">
+  <div class="sculpture-halo"></div>
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" class="sculpture-svg" focusable="false">
+    <g fill="currentColor" class="sculpture-points">{dots.map((dot) => <circle cx={dot.x.toFixed(1)} cy={dot.y.toFixed(1)} r={dot.r.toFixed(2)} opacity={dot.opacity.toFixed(2)} />)}</g>
+  </svg>
+  <canvas class="sculpture-canvas" aria-hidden="true"></canvas>
+  <div class="sculpture-caption"><span>FIG. 01</span><span>Biot–Savart · Lorentz manifold</span></div>
+</div>
+
+<style>
+  .neural-sculpture{position:relative}
+  .sculpture-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none}
+  .neural-sculpture[data-renderer="canvas"]>.sculpture-canvas{opacity:1}
+  .neural-sculpture[data-renderer="canvas"]>.sculpture-svg{visibility:hidden}
+  .sculpture-points{animation:none!important}
+  @media(prefers-reduced-motion:reduce){.sculpture-canvas{opacity:0!important}.neural-sculpture[data-renderer="canvas"]>.sculpture-svg{visibility:visible}}
+</style>
+
+<script>
+  import "../scripts/neural-motion";
+</script>

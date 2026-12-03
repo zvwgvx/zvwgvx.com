@@ -12,7 +12,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - run: npm install
+          cache: npm
+      - run: npm ci
       - run: npm run check
       - run: npm run build
+      - run: npm run check:site
+      - run: npm run test:dev-publish
+      - run: npm run test:particles
       - run: npm run check:cloudflare

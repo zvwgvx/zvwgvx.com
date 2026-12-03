@@ -1,5 +1,12 @@
 ---
 import "../styles/global.css";
+import "../styles/atmosphere.css";
+import "../styles/hero-identity.css";
+import "../styles/brand-mark.css";
+import "../styles/liquid-glass.css";
+import "../styles/no-glow.css";
+import "../styles/floating-header.css";
+import BrandMark from "../components/BrandMark.astro";
 
 interface Props {
   title?: string;
@@ -7,20 +14,19 @@ interface Props {
 }
 
 const {
-  title = "Vu Truong Giang — AI Research & Systems Engineering",
-  description = "Personal website of Vu Truong Giang (Zang Vu / @zvwgvx). AI research, backend engineering, security and distributed systems."
+  title = "Zang Vu — Minds, machines & everything between",
+  description = "Zang Vu / zvwgvx. Informatics student working toward cognitive research. AELIA, systems engineering, competitive programming and the questions behind them."
 } = Astro.props;
-
 const pathname = Astro.url.pathname;
-const current = (href: string) => href === "/" ? pathname === "/" : pathname.startsWith(href);
+const current = (href: string) => pathname.startsWith(href);
 const navigation = [
   { href: "/work/", label: "Work" },
-  { href: "/updates/", label: "Updates" },
+  { href: "/updates/", label: "Honors" },
   { href: "/writing/", label: "Writing" },
   { href: "/about/", label: "About" },
   { href: "/cv/", label: "CV" }
 ];
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const canonical = new URL(pathname, Astro.site).toString();
 ---
 
 <!doctype html>
@@ -30,66 +36,81 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#151a1e" />
+    <meta name="theme-color" content="#0a0a0c" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="zvwgvx" />
+    <meta property="og:site_name" content="Zang Vu / zvwgvx" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://zvwgvx.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zang Vu — A mind for minds. Informatics student working toward cognitive research." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://zvwgvx.com/og-image.png" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fredoka-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-rounded.png" />
     <title>{title}</title>
     <script is:inline>
       try {
         const preference = localStorage.getItem("zvwgvx-theme");
-        if (preference === "light" || preference === "dark") {
-          document.documentElement.dataset.theme = preference;
-        }
+        if (preference === "light" || preference === "dark") document.documentElement.dataset.theme = preference;
       } catch {}
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="page">
+      <div class="header-slot" data-header-slot>
       <header class="site-header shell">
-        <a href="/" class="site-identity" aria-label="zvwgvx, homepage">
-          <span class="identity-mark">ZV<span class="identity-dot">.</span></span>
-        </a>
-        <nav class="site-navigation" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>{item.label}</a>
-          ))}
-          <a class="nav-external" href="https://github.com/zvwgvx" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="/" class="site-identity" aria-label="Zang Vu, homepage"><BrandMark /></a>
+        <button class="header-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span>Menu</span><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <nav id="site-navigation" class="site-navigation" aria-label="Main navigation">
+          {navigation.map((item) => <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>{item.label}</a>)}
         </nav>
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
-          <span aria-hidden="true">◐</span>
-        </button>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" title="Switch color theme"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 4a6 6 0 0 1 0 12Z" fill="currentColor"/></svg></button>
       </header>
-      <main class="shell main-content" id="main">
-        <slot />
-      </main>
+      </div>
+      <main class="shell main-content" id="main" tabindex="-1"><slot /></main>
       <footer class="site-footer shell">
-        <div class="footer-rule"></div>
-        <div class="footer-content">
-          <p>© {new Date().getFullYear()} Vu Truong Giang <span class="footer-muted">· @zvwgvx</span></p>
-          <div class="footer-links">
-            <a href="https://github.com/zvwgvx" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://sentialab.org" target="_blank" rel="noreferrer">SENTIA Lab ↗</a>
-            <a href="/cv/">CV</a>
-          </div>
-        </div>
+        <div class="footer-top"><a class="footer-signature" href="/">Zang Vu<span> / zvwgvx</span></a><p>Curiosity, with a long horizon.</p><a class="text-link" href="#main">Back to top <span aria-hidden="true">↑</span></a></div>
+        <div class="footer-content"><p>© {new Date().getFullYear()} Zang Vu · Vietnam</p><div class="footer-links"><a href="https://github.com/zvwgvx" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/zvwgvx" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:zvwgvx@gmail.com">Email ↗</a><a href="/cv/">Formal CV</a></div></div>
       </footer>
     </div>
     <script>
       const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+      const updateThemeLabel = () => toggle?.setAttribute("aria-label", `Switch to ${document.documentElement.dataset.theme === "dark" ? "light" : "dark"} theme`);
+      updateThemeLabel();
       toggle?.addEventListener("click", () => {
-        const root = document.documentElement;
-        const next = root.dataset.theme === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem("zvwgvx-theme", next);
-        } catch {}
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        updateThemeLabel();
+        try { localStorage.setItem("zvwgvx-theme", next); } catch {}
       });
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (!reducedMotion.matches && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element) => { element.classList.add("reveal-ready"); observer.observe(element); });
+        reducedMotion.addEventListener("change", () => {
+          if (reducedMotion.matches) {
+            document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element) => element.classList.add("is-visible"));
+            observer.disconnect();
+          }
+        });
+        document.addEventListener("astro:before-swap", () => observer.disconnect(), { once: true });
+      }
+    </script>
+    <script>
+      import "../scripts/floating-header";
     </script>
   </body>
 </html>

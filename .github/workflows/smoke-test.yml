@@ -13,67 +13,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - run: npm install
+          cache: npm
+      - run: npm ci
+      - run: npm run test:dev-publish
       - run: npm run check
       - run: npm run build
-      - name: Start preview and verify pages
+      - run: npm run check:site
+      - name: Verify HTTP routes
         shell: bash
         run: |
           npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/astro-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do
-            if curl --silent --fail http://127.0.0.1:4321/ > /dev/null; then
-              break
-            fi
+            if curl --silent --fail http://127.0.0.1:4321/ > /dev/null; then break; fi
             sleep 1
           done
-          routes=("/" "/work/" "/work/aelia/" "/work/rift/" "/work/lattice/" "/work/9router/" "/work/opusmc/" "/writing/" "/writing/about-this-notebook/" "/about/" "/cv/" "/updates/")
+          routes=("/" "/work/" "/work/aelia/" "/work/rift/" "/work/lattice/" "/work/9router/" "/work/opusmc/" "/work/icpc-notebook/" "/writing/" "/writing/about-this-notebook/" "/about/" "/cv/" "/updates/")
           for route in "${routes[@]}"; do
-            code=$(curl -s -o /tmp/website-response.html -w "%{http_code}" "http://127.0.0.1:4321${route}")
-            expected=200
-            if [ "$code" != "$expected" ]; then
-              echo "FAIL $route: HTTP $code, expected $expected"
-              cat /tmp/astro-preview.log
-              exit 1
-            fi
-            echo "PASS $route: HTTP $code"
+            curl --fail --silent --show-error "http://127.0.0.1:4321${route}" > /dev/null
+            echo "PASS $route"
           done
-          test -f dist/404.html
-          grep -q "Page not found" dist/404.html
-          curl -fsS http://127.0.0.1:4321/ | grep -q "Vu Truong Giang"
-          curl -fsS http://127.0.0.1:4321/work/aelia/ | grep -q "Cognitive architecture"
-          curl -fsS http://127.0.0.1:4321/cv/ | grep -q "Curriculum vitae"
-          curl -fsS http://127.0.0.1:4321/ | grep -q 'data-update-expandable'
-          curl -fsS http://127.0.0.1:4321/ | grep -q 'Show more'
-          if curl -fsS http://127.0.0.1:4321/updates/ | grep -q 'class="update-toggle"'; then
-            echo "Archive must show full updates without expandable controls"
-            exit 1
-          fi
-          curl -fsS http://127.0.0.1:4321/ | grep -q 'data-theme="dark"'
-          curl -fsS http://127.0.0.1:4321/cv/ | grep -q "codeforces.com/profile/zvwg.vx"
-          curl -fsS http://127.0.0.1:4321/cv/ | grep -q "Sep 2025"
-          curl -fsS http://127.0.0.1:4321/updates/ | grep -q "Nov 2025"
-          curl -fsS http://127.0.0.1:4321/updates/ | grep -q "Third Prize — Northern Vietnam Youth Informatics Contest"
-          curl -fsS http://127.0.0.1:4321/updates/ | grep -q "Second Prize — Provincial Youth Informatics Contest"
-          curl -fsS http://127.0.0.1:4321/updates/ | grep -q "Second Prize — District-Level Mathematics Excellent Student Competition"
-          curl -fsS http://127.0.0.1:4321/cv/ | grep -q "Third Prize — Northern Vietnam Youth Informatics Contest"
-          curl -fsS http://127.0.0.1:4321/cv/ | grep -q "Second Prize — Provincial Youth Informatics Contest"
-          curl -fsS http://127.0.0.1:4321/cv/ | grep -q "Second Prize — District-Level Mathematics Excellent Student Competition"
-          curl -fsS http://127.0.0.1:4321/updates/ | grep -q "Mar 2022"
-          curl -fsS http://127.0.0.1:4321/cv/ | grep -q "Mar 2022"
-          if curl -fsS http://127.0.0.1:4321/updates/ | grep -q "Year unconfirmed"; then
-            echo "Math award must show its confirmed date"
-            exit 1
-          fi
-          curl -fsS http://127.0.0.1:4321/updates/ | grep -q "2022"
-          curl -fsS http://127.0.0.1:4321/updates/ | grep -q "Codeforces Expert"
-          curl -fsS http://127.0.0.1:4321/updates/ | grep -q "Ranking"
-          node scripts/check-honors.mjs
-          if curl -fsS http://127.0.0.1:4321/cv/ | grep -q "Academic year 2022–2023"; then
-            echo "CV must not contain inferred academic year for past awards"
-            exit 1
-          fi
-          curl -fsS http://127.0.0.1:4321/updates/ | grep -q "First Prize — Provincial Team Selection Exam for the National Informatics Olympiad (VOI)"
-          curl -fsS http://127.0.0.1:4321/cv/ | grep -q "Consolation Prize — Provincial Team Selection Exam for the National Informatics Olympiad (VOI)"
       - name: Install Chromium
         run: npx --yes playwright@1.56.1 install chromium --with-deps
       - name: Capture desktop and mobile previews
@@ -81,6 +41,8 @@ jobs:
         run: |
           mkdir -p screenshots
           npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/astro-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do
             if curl --silent --fail http://127.0.0.1:4321/ > /dev/null; then break; fi
             sleep 1

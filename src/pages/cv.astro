@@ -2,98 +2,16 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { formatPeriod, honors } from "../data/updates";
 import { projects } from "../data/projects";
+import { education, practice } from "../data/profile";
 ---
 
-<BaseLayout title="CV — Vu Truong Giang" description="Curriculum vitae of Vu Truong Giang: student researcher focused on cognitive AI, autonomous agents, security tooling and systems engineering.">
-  <header class="page-intro">
-    <span class="eyebrow">Curriculum vitae</span>
-    <h1>Vu Truong Giang</h1>
-    <p>Zang Vu · Student Researcher · Cognitive AI & Systems Engineering</p>
-    <div class="inline-links">
-      <a href="https://github.com/zvwgvx" target="_blank" rel="noreferrer">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/zvwgvx" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-      <a href="https://codeforces.com/profile/zvwg.vx" target="_blank" rel="noreferrer">Codeforces @zvwg.vx ↗</a>
-      <a href="https://sentialab.org" target="_blank" rel="noreferrer">SENTIA Lab ↗</a>
-    </div>
-    <div class="cv-actions">
-      <button class="secondary-button" data-print-cv type="button">Print / Save as PDF ↗</button>
-    </div>
-  </header>
-
-  <section class="section-block">
-    <h2>Research profile</h2>
-    <p>Informatics-specialized student researching autonomous digital entities and computational models of cognition, with an emphasis on persistent identity, simulated affect, social behavior, and long-term agency. Also develops security tooling and systems software.</p>
-  </section>
-
-  <section class="section-block">
-    <h2>Education</h2>
-    <div class="cv-entry">
-      <span class="cv-key">2025–2028 (expected)</span>
-      <div class="cv-value"><strong>Luong Van Tuy Gifted High School</strong><p>Specialization: Informatics · Ninh Binh, Vietnam</p></div>
-    </div>
-    <div class="cv-entry">
-      <span class="cv-key">2021–2025</span>
-      <div class="cv-value"><strong>Le Hong Phong Secondary School</strong><p>Mathematics enrichment program · Mathematics competition team member throughout four academic years</p></div>
-    </div>
-  </section>
-
-  <section class="section-block">
-    <h2>Research & engineering projects</h2>
-    {projects.filter((project) => project.selected || project.slug === "opusmc").map((project) => (
-      <div class="cv-entry">
-        <span class="cv-key">{project.affiliation}</span>
-        <div class="cv-value">
-          <strong><a href={"/work/" + project.slug + "/"}>{project.name}</a> — {project.label}</strong>
-          <p>{project.description}</p>
-        </div>
-      </div>
-    ))}
-  </section>
-
-  <section class="section-block">
-    <h2>Honors & distinctions</h2>
-    {honors.map((honor) => (
-      <div class="cv-entry">
-        <span class="cv-key">{honor.category === "Distinction" && !honor.period ? "Ranking" : formatPeriod(honor.period)}</span>
-        <div class="cv-value"><strong>{honor.url ? <a href={honor.url} target="_blank" rel="noreferrer">{honor.title} ↗</a> : honor.title}</strong>{honor.detail && <p>{honor.detail}</p>}</div>
-      </div>
-    ))}
-  </section>
-
-  <section class="section-block">
-    <h2>Technical background</h2>
-    <div class="cv-entry">
-      <span class="cv-key">Languages & tooling</span>
-      <div class="cv-value">Python · C/C++ · Rust · Java · JavaScript · Node.js · Git · SQLite</div>
-    </div>
-    <div class="cv-entry">
-      <span class="cv-key">ML / LLM systems</span>
-      <div class="cv-value">PyTorch · Transformers · LLM integration · embeddings / retrieval · synthetic data</div>
-    </div>
-    <div class="cv-entry">
-      <span class="cv-key">Cognitive AI research</span>
-      <div class="cv-value">Autonomous-agent loops · episodic memory · self/world/belief models · affect/appraisal · social cognition</div>
-    </div>
-    <div class="cv-entry">
-      <span class="cv-key">Backend / infrastructure</span>
-      <div class="cv-value">Linux · Docker · HTTP APIs · event-driven services · networking · P2P architecture</div>
-    </div>
-    <div class="cv-entry">
-      <span class="cv-key">Security / agent tooling</span>
-      <div class="cv-value">MCP integrations · black-box web/API research · sandbox isolation · remote bridge engineering</div>
-    </div>
-    <div class="cv-entry">
-      <span class="cv-key">Runtime / quality</span>
-      <div class="cv-value">Java / Forge integration · rendering / input / networking · performance optimization · pytest · mypy · Ruff</div>
-    </div>
-  </section>
-
-  <section class="section-block">
-    <h2>Selected open-source work</h2>
-    <p>Open WebUI · <a href="/work/9router/">9Router</a> (Gemini-to-OpenAI response handling) · high-quality 4,000-sample Vietnamese teen/Gen Z synthetic dialogue corpus.</p>
-  </section>
-
-  <script>
-    document.querySelector("[data-print-cv]")?.addEventListener("click", () => window.print());
-  </script>
+<BaseLayout title="CV — Vu Truong Giang / Zang Vu" description="Curriculum vitae of Vu Truong Giang (Zang Vu): education, awards, cognitive research direction, engineering projects and technical background.">
+  <header class="page-intro"><span class="eyebrow">Curriculum vitae</span><h1>Vu Truong Giang</h1><p>Zang Vu / @zvwgvx<br />Informatics student · Cognitive research direction · Systems engineering</p><div class="inline-links"><a href="mailto:zvwgvx@gmail.com">Email ↗</a><a href="https://github.com/zvwgvx" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/zvwgvx" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://codeforces.com/profile/zvwg.vx" target="_blank" rel="noreferrer">Codeforces @zvwg.vx ↗</a><a href="https://sentialab.org" target="_blank" rel="noreferrer">SENTIA Lab ↗</a></div><div class="cv-actions"><button class="secondary-button" data-print-cv type="button">Print / Save as PDF <span aria-hidden="true">↗</span></button></div></header>
+  <section class="section-block"><h2>Research profile</h2><p>Informatics-specialized student working toward a career in cognitive research. Primary interests include persistent artificial identity, memory, self/world models, affective processes and social cognition. AELIA is the central research direction, supported by systems and infrastructure engineering. Security research and CTFs are secondary interests pursued in controlled, authorized environments.</p></section>
+  <section class="section-block" id="education"><h2>Education</h2>{education.map((entry) => <div class="cv-entry"><span class="cv-key">{entry.period}</span><div class="cv-value"><strong>{entry.school}</strong><p>{entry.detail}{entry.school === "Le Hong Phong Secondary School" ? " · Mathematics competition team member throughout four academic years" : ""}</p></div></div>)}</section>
+  <section class="section-block" id="honors"><h2>Honors & distinctions</h2>{honors.map((honor) => <div class="cv-entry"><span class="cv-key">{honor.category === "Distinction" && !honor.period ? "Ranking" : formatPeriod(honor.period)}</span><div class="cv-value"><strong>{honor.url ? <a href={honor.url} target="_blank" rel="noreferrer">{honor.title} ↗</a> : honor.title}</strong>{honor.detail && <p>{honor.detail}</p>}</div></div>)}</section>
+  <section class="section-block"><h2>Selected research & engineering</h2>{projects.filter((project) => project.selected || project.slug === "lattice" || project.slug === "rift").map((project) => <div class="cv-entry"><span class="cv-key">{project.affiliation}</span><div class="cv-value"><strong><a href={`/work/${project.slug}/`}>{project.name}</a> — {project.label}</strong><p>{project.description}</p></div></div>)}</section>
+  <section class="section-block"><h2>Technical background</h2>{practice.map((group) => <div class="cv-entry"><span class="cv-key">{group.title}</span><div class="cv-value">{group.tools.join(" · ")}</div></div>)}<div class="cv-entry"><span class="cv-key">Cognitive research areas</span><div class="cv-value">Autonomous-agent loops · episodic memory · self/world/belief models · affect/appraisal · social cognition</div></div><div class="cv-entry"><span class="cv-key">Security / agent tooling</span><div class="cv-value">MCP integrations · authorized black-box web/API research · sandbox isolation · remote bridge engineering</div></div></section>
+  <section class="section-block"><h2>Selected open-source work</h2><p>Open WebUI · <a href="/work/9router/">9Router</a> (Gemini-to-OpenAI response handling) · high-quality 4,000-sample Vietnamese teen/Gen Z synthetic dialogue corpus.</p></section>
+  <script>document.querySelector("[data-print-cv]")?.addEventListener("click", () => window.print());</script>
 </BaseLayout>

@@ -6,6 +6,8 @@ Astro + TypeScript + MDX, deployed as pre-rendered static assets on **Cloudflare
 
 ## Development
 
+Read `AGENTS.md` and `docs/development.md` before editing. During the redesign, the owner has selected MacBook save-to-production publishing: watched source changes can be published automatically once the local service is enabled. Pause it before a multi-file refactor. The service must be authenticated and verified before assuming it is active.
+
 Use Node.js 24.
 
 ```sh
@@ -26,6 +28,10 @@ Test against Cloudflare's local runtime:
 npm run preview:cloudflare
 ```
 
+### Redesign preview
+
+For a private preview on the MacBook, run `npm run dev -- --host 100.96.0.3 --port 4321` and open `http://100.96.0.3:4321` over Tailscale. It is not the public production site and is not kept running after review. Keep it private; never bind an unprotected development server to a public interface.
+
 ## Cloudflare Workers deployment
 
 The project uses **Workers Static Assets**, configured in `wrangler.toml`:
@@ -36,7 +42,9 @@ The project uses **Workers Static Assets**, configured in `wrangler.toml`:
 - Missing pages: custom `404.html`
 - No adapter, backend server or exposed API keys
 
-### Recommended: Cloudflare Workers Builds + GitHub
+### Optional alternative: Cloudflare Workers Builds + GitHub
+
+Do not enable this alongside MacBook automatic publishing without first stopping the local publisher. Local uncommitted redesign work and a GitHub production build must not compete for the same Worker.
 
 1. Add `zvwgvx.com` as a Cloudflare DNS zone and ensure the zone becomes **Active**. If registered elsewhere, update its nameservers with your registrar first.
 2. In [Cloudflare Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages), choose **Create application** and connect **GitHub**.

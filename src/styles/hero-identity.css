@@ -1,0 +1,62 @@
+.hero h1{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:15px;row-gap:3px;font-size:clamp(35px,3.25vw,47px);font-weight:620;letter-spacing:-.067em;line-height:1.12;margin:24px 0 26px;color:var(--text)}
+.hero-handle{font-size:clamp(13px,1.05vw,15px);font-weight:450;letter-spacing:.01em;color:var(--accent)}
+.hero-statement{font-size:clamp(70px,7.45vw,108px);letter-spacing:-.078em}
+.hero-kicker{font-size:11px}
+
+/* Full-landing hero particle stage spanning edge-to-edge */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,560px) 1fr;grid-template-rows:1fr auto;min-height:max(680px,calc(100svh - 116px - 48px));align-items:center;padding-top:16px}
+.hero-copy{position:relative;z-index:2;padding-top:0;padding-bottom:34px;align-self:center}
+.hero-art{position:absolute;top:-164px;bottom:0;left:calc(50% - 50vw);width:100vw;margin:0;z-index:1;pointer-events:none}
+.neural-sculpture{position:relative;width:100%;height:100%}
+.sculpture-canvas{transform:translateZ(0)}
+.hero .primary-button,.hero .quiet-link{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,22,.88)}
+:root[data-theme="light"] .hero .primary-button,:root[data-theme="light"] .hero .quiet-link{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.9)}
+.sculpture-svg{width:100%;height:100%;display:block;max-height:none}
+.hero-bottom{position:relative;z-index:2;align-self:end;margin-top:0}
+.sculpture-caption{position:absolute;bottom:76px;left:max(50%,calc(50% - 40px));right:max(52px,calc(50% - 640px));z-index:2;display:flex;justify-content:space-between}
+
+@media(min-width:1600px){
+  .hero{min-height:max(760px,calc(100svh - 116px - 48px))}
+  .hero-copy{padding-top:10px}
+  .hero h1{font-size:51px}
+  .hero-statement{font-size:112px}
+  .hero-art{top:-164px;margin:0}
+  .sculpture-caption{bottom:80px;right:max(52px,calc(50% - 640px))}
+}
+@media(max-width:1100px){
+  .hero{grid-template-columns:minmax(0,500px) 1fr;min-height:max(620px,calc(100svh - 116px - 48px))}
+  .hero h1{font-size:clamp(30px,3.7vw,42px)}
+  .hero-statement{font-size:clamp(68px,8.3vw,95px)}
+  .hero-art{margin:0}
+  .sculpture-caption{bottom:72px;left:50%;right:32px}
+}
+@media(max-width:800px){
+  .hero{grid-template-columns:minmax(0,420px) 1fr;min-height:max(560px,calc(100svh - 110px - 20px));padding-top:8px}
+  .hero h1{font-size:clamp(26px,4.2vw,32px);margin:24px 0 26px}
+  .hero-handle{font-size:12px}
+  .hero-statement{font-size:clamp(62px,8.5vw,76px)}
+  .hero-art{top:-130px;margin:0}
+  .sculpture-caption{bottom:86px;left:auto;right:20px;gap:18px;font-size:10px}
+}
+@media(max-width:640px){
+  .hero-art{top:-167px}
+}
+@media(max-width:560px){
+  .hero{min-height:max(640px,calc(100svh - 147px - 20px));justify-content:space-between}
+  .hero h1{font-size:clamp(29px,8.2vw,36px);margin:24px 0 24px;column-gap:11px}
+  .hero-handle{font-size:12px}
+  .hero-statement{font-size:clamp(62px,16.4vw,87px);line-height:1.01}
+  .hero-kicker{font-size:10px}
+  .hero-copy{padding-top:8px;padding-bottom:168px}
+  .hero-art{position:absolute;top:-167px;bottom:0;left:calc(50% - 50vw);width:100vw;height:auto;margin:0}
+  .neural-sculpture{width:100%;height:100%;max-width:none;margin:0}
+  .sculpture-svg{width:100%;height:100%;max-height:none}
+  .sculpture-caption{bottom:68px;left:18px;right:18px;font-size:10px}
+}
+@media(max-width:360px){
+  .hero h1{font-size:29px}
+  .hero-statement{font-size:clamp(54px,16.1vw,61px)}
+  .hero-copy{padding-bottom:140px}
+  .hero-art{top:-167px;width:100vw;margin:0}
+  .sculpture-caption{bottom:62px;left:18px;right:18px}
+}

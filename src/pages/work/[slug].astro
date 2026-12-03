@@ -16,7 +16,7 @@ interface Props {
 const { project } = Astro.props;
 ---
 
-<BaseLayout title={project.name + " — Vu Truong Giang"} description={project.description}>
+<BaseLayout title={project.name + " — Zang Vu"} description={project.description}>
   <article>
     <header class="detail-hero">
       <a href="/work/" class="back-link">← All work</a>
@@ -34,7 +34,7 @@ const { project } = Astro.props;
       {project.introduction.map((paragraph) => <p>{paragraph}</p>)}
     </section>
     <section class="detail-section" aria-labelledby="areas">
-      <h2 id="areas">Research & engineering interests</h2>
+      <h2 id="areas">Areas of focus</h2>
       <ul class="focus-list">
         {project.areas.map((area) => <li>{area}</li>)}
       </ul>
@@ -46,7 +46,7 @@ const { project } = Astro.props;
     {project.repository && (
       <section class="detail-section" aria-labelledby="source">
         <h2 id="source">Source & references</h2>
-        <a class="resource-link" href={project.repository} target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+        <div class="inline-links"><a class="resource-link" href={project.repository} target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>{project.website && <a class="resource-link" href={project.website} target="_blank" rel="noreferrer">Read the notebook PDF <span aria-hidden="true">↗</span></a>}</div>
       </section>
     )}
   </article>
