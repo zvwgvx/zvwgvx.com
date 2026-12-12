@@ -3,28 +3,42 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="Writing — Zang Vu" description="Notes and questions on cognition, identity, memory and the systems behind them, by Zang Vu.">
-  <header class="page-intro">
-    <span class="eyebrow">Writing / ideas</span>
+  <div class="breadcrumb" aria-label="Breadcrumb"><a href="/">zvwgvx.com</a><span>&gt;</span><span>writing</span></div>
+  <header class="paper-front">
+    <p class="kicker">Notebook // Working notes &amp; essays</p>
     <h1>Writing</h1>
-    <p>A place to think in public: cognition, identity, memory and the engineering that helps me explore them.</p>
+    <p style="max-width:68ch;color:var(--muted)">A quiet space for notes on computational cognition, identity, memory and the engineering that helps explore them.</p>
   </header>
-  <div class="writing-list">
-    <article class="writing-item">
-      <div>
-        <h2><a href="/writing/about-this-notebook/">About this notebook ↗</a></h2>
-        <p>Why I write about research ideas and engineering perspectives.</p>
+
+  <div class="journal-layout">
+    <div class="journal-main">
+      <div class="writing-list">
+        <article class="writing-item">
+          <div>
+            <h2><a href="/writing/about-this-notebook/">About this notebook ↗</a></h2>
+            <p>Why I write about research ideas and engineering perspectives.</p>
+          </div>
+          <time datetime="2026-10-20">2026.10.20</time>
+        </article>
       </div>
-      <time datetime="2026-10-20">2026.10.20</time>
-    </article>
-  </div>
-  <section class="section-block" style="margin-top:50px">
-    <h2>Topics of interest</h2>
-    <p>Persistent identity, memory, affect, social cognition and cognitive architectures. Alongside those questions: distributed systems, client engineering and occasional security or CTF notes.</p>
-    <div class="tag-list">
-      <span class="tag">Cognitive AI</span>
-      <span class="tag">Agent architectures</span>
-      <span class="tag">Security research</span>
-      <span class="tag">Distributed systems</span>
+
+      <section class="content-section" style="margin-top:42px">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">01</span><h2>Topics of interest</h2></div></div>
+        <p style="max-width:68ch;color:var(--muted)">Persistent identity, memory, affect, social cognition and cognitive architectures. Alongside those questions: distributed systems, client engineering and occasional security or CTF notes.</p>
+        <div class="tag-list">
+          <span class="tag">Cognitive AI</span>
+          <span class="tag">Agent architectures</span>
+          <span class="tag">Security research</span>
+          <span class="tag">Distributed systems</span>
+        </div>
+      </section>
     </div>
-  </section>
+
+    <aside class="side-column" aria-label="Notebook scope">
+      <div class="side-block side-box">
+        <h2 class="side-title">Notebook scope</h2>
+        <p>Working essays, open problem statements and design trade-offs on computational cognition, systems runtime design and security boundaries.</p>
+      </div>
+    </aside>
+  </div>
 </BaseLayout>

@@ -6,12 +6,86 @@ import { education, practice } from "../data/profile";
 ---
 
 <BaseLayout title="CV — Vu Truong Giang / Zang Vu" description="Curriculum vitae of Vu Truong Giang (Zang Vu): education, awards, cognitive research direction, engineering projects and technical background.">
-  <header class="page-intro"><span class="eyebrow">Curriculum vitae</span><h1>Vu Truong Giang</h1><p>Zang Vu / @zvwgvx<br />Informatics student · Cognitive research direction · Systems engineering</p><div class="inline-links"><a href="mailto:zvwgvx@gmail.com">Email ↗</a><a href="https://github.com/zvwgvx" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/zvwgvx" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://codeforces.com/profile/zvwg.vx" target="_blank" rel="noreferrer">Codeforces @zvwg.vx ↗</a><a href="https://sentialab.org" target="_blank" rel="noreferrer">SENTIA Lab ↗</a></div><div class="cv-actions"><button class="secondary-button" data-print-cv type="button">Print / Save as PDF <span aria-hidden="true">↗</span></button></div></header>
-  <section class="section-block"><h2>Research profile</h2><p>Informatics-specialized student working toward a career in cognitive research. Primary interests include persistent artificial identity, memory, self/world models, affective processes and social cognition. AELIA is the central research direction, supported by systems and infrastructure engineering. Security research and CTFs are secondary interests pursued in controlled, authorized environments.</p></section>
-  <section class="section-block" id="education"><h2>Education</h2>{education.map((entry) => <div class="cv-entry"><span class="cv-key">{entry.period}</span><div class="cv-value"><strong>{entry.school}</strong><p>{entry.detail}{entry.school === "Le Hong Phong Secondary School" ? " · Mathematics competition team member throughout four academic years" : ""}</p></div></div>)}</section>
-  <section class="section-block" id="honors"><h2>Honors & distinctions</h2>{honors.map((honor) => <div class="cv-entry"><span class="cv-key">{honor.category === "Distinction" && !honor.period ? "Ranking" : formatPeriod(honor.period)}</span><div class="cv-value"><strong>{honor.url ? <a href={honor.url} target="_blank" rel="noreferrer">{honor.title} ↗</a> : honor.title}</strong>{honor.detail && <p>{honor.detail}</p>}</div></div>)}</section>
-  <section class="section-block"><h2>Selected research & engineering</h2>{projects.filter((project) => project.selected || project.slug === "lattice" || project.slug === "rift").map((project) => <div class="cv-entry"><span class="cv-key">{project.affiliation}</span><div class="cv-value"><strong><a href={`/work/${project.slug}/`}>{project.name}</a> — {project.label}</strong><p>{project.description}</p></div></div>)}</section>
-  <section class="section-block"><h2>Technical background</h2>{practice.map((group) => <div class="cv-entry"><span class="cv-key">{group.title}</span><div class="cv-value">{group.tools.join(" · ")}</div></div>)}<div class="cv-entry"><span class="cv-key">Cognitive research areas</span><div class="cv-value">Autonomous-agent loops · episodic memory · self/world/belief models · affect/appraisal · social cognition</div></div><div class="cv-entry"><span class="cv-key">Security / agent tooling</span><div class="cv-value">MCP integrations · authorized black-box web/API research · sandbox isolation · remote bridge engineering</div></div></section>
-  <section class="section-block"><h2>Selected open-source work</h2><p>Open WebUI · <a href="/work/9router/">9Router</a> (Gemini-to-OpenAI response handling) · high-quality 4,000-sample Vietnamese teen/Gen Z synthetic dialogue corpus.</p></section>
+  <div class="breadcrumb" aria-label="Breadcrumb"><a href="/">zvwgvx.com</a><span>&gt;</span><span>cv</span></div>
+  <header class="paper-front">
+    <p class="kicker">Curriculum vitae // Archival record</p>
+    <h1>Vu Truong Giang</h1>
+    <p class="paper-authors">Zang Vu · @zvwgvx — Informatics student · Cognitive research direction · Systems engineering</p>
+    <div class="bracket-links"><a href="mailto:zvwgvx@gmail.com">[Email ↗]</a><a href="https://github.com/zvwgvx" target="_blank" rel="noreferrer">[GitHub ↗]</a><a href="https://www.linkedin.com/in/zvwgvx" target="_blank" rel="noreferrer">[LinkedIn ↗]</a><a href="https://codeforces.com/profile/zvwg.vx" target="_blank" rel="noreferrer">[Codeforces @zvwg.vx ↗]</a><a href="https://app.hackthebox.com/users/419142" target="_blank" rel="noreferrer">[Hack The Box ↗]</a><a href="https://sentialab.org" target="_blank" rel="noreferrer">[SENTIA Lab ↗]</a></div>
+    <div class="cv-actions"><button class="secondary-button" data-print-cv type="button">Print / Save as PDF ↗</button></div>
+  </header>
+
+  <div class="journal-layout">
+    <div class="journal-main">
+      <section class="content-section" id="profile">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">01</span><h2>Research profile</h2></div></div>
+        <p style="max-width:68ch">Informatics-specialized student working toward a career in cognitive research. Primary interests include persistent artificial identity, memory, self/world models, affective processes and social cognition. AELIA is the central research direction, supported by systems and infrastructure engineering. Security research and CTFs (<a href="https://app.hackthebox.com/users/419142" target="_blank" rel="noreferrer">Hack The Box @zvwgvx ↗</a>, Level 31 · Skilled I) are secondary interests pursued in controlled, authorized environments.</p>
+      </section>
+
+      <section class="content-section" id="education">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">02</span><h2>Education</h2></div></div>
+        <div class="cv-block-list" style="margin-top:0">
+          {education.map((entry) => (
+            <div class="cv-entry">
+              <span class="cv-key">{entry.period}</span>
+              <div class="cv-value"><strong>{entry.school}</strong><p>{entry.detail}{entry.school === "Le Hong Phong Secondary School" ? " · Mathematics competition team member throughout four academic years" : ""}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="content-section" id="honors">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">03</span><h2>Honors &amp; distinctions</h2></div></div>
+        <div class="cv-block-list" style="margin-top:0">
+          {honors.map((honor) => (
+            <div class="cv-entry">
+              <span class="cv-key">{honor.category === "Distinction" && !honor.period ? "Ranking" : formatPeriod(honor.period)}</span>
+              <div class="cv-value"><strong>{honor.url ? <a href={honor.url} target="_blank" rel="noreferrer">{honor.title} ↗</a> : honor.title}</strong>{honor.detail && <p>{honor.detail}</p>}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="content-section" id="selected">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">04</span><h2>Selected research &amp; engineering</h2></div></div>
+        <div class="cv-block-list" style="margin-top:0">
+          {projects.map((project) => (
+            <div class="cv-entry">
+              <span class="cv-key">{project.affiliation}</span>
+              <div class="cv-value"><strong><a href={`/work/${project.slug}/`}>{project.name}</a> — {project.label}</strong><p>{project.description}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="content-section" id="background">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">05</span><h2>Technical background</h2></div></div>
+        <div class="cv-block-list" style="margin-top:0">
+          {practice.map((group) => <div class="cv-entry"><span class="cv-key">{group.title}</span><div class="cv-value">{group.tools.join(" · ")}</div></div>)}
+          <div class="cv-entry"><span class="cv-key">Cognitive research areas</span><div class="cv-value">Autonomous-agent loops · episodic memory · self/world/belief models · affect/appraisal · social cognition</div></div>
+          <div class="cv-entry"><span class="cv-key">Security / agent tooling</span><div class="cv-value"><a href="https://app.hackthebox.com/users/419142" target="_blank" rel="noreferrer">Hack The Box (@zvwgvx, Level 31 · Skilled I) ↗</a> · MCP integrations · authorized black-box web/API research · sandbox isolation</div></div>
+        </div>
+      </section>
+
+      <section class="content-section" id="opensource">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">06</span><h2>Selected open-source work</h2></div></div>
+        <p style="max-width:68ch">Open WebUI · high-quality 4,000-sample Vietnamese teen/Gen Z synthetic dialogue corpus.</p>
+      </section>
+    </div>
+
+    <aside class="side-column" aria-label="CV index">
+      <div class="side-block side-box">
+        <h2 class="side-title">Contents</h2>
+        <ol class="side-list">
+          <li><a href="#profile"><span class="side-index-num">01</span> Research profile</a></li>
+          <li><a href="#education"><span class="side-index-num">02</span> Education</a></li>
+          <li><a href="#honors"><span class="side-index-num">03</span> Honors &amp; distinctions</a></li>
+          <li><a href="#selected"><span class="side-index-num">04</span> Selected projects</a></li>
+          <li><a href="#background"><span class="side-index-num">05</span> Technical background</a></li>
+          <li><a href="#opensource"><span class="side-index-num">06</span> Open-source work</a></li>
+        </ol>
+      </div>
+    </aside>
+  </div>
   <script>document.querySelector("[data-print-cv]")?.addEventListener("click", () => window.print());</script>
 </BaseLayout>

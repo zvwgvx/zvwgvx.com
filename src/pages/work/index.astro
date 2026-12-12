@@ -4,8 +4,40 @@ import ProjectList from "../../components/ProjectList.astro";
 import { projects } from "../../data/projects";
 ---
 
-<BaseLayout title="Work — Zang Vu" description="AELIA, Opus Client, an ICPC team notebook and supporting systems: selected research directions, products and engineering by Zang Vu.">
-  <header class="page-intro"><span class="eyebrow">Research questions / things I build</span><h1>Work, with intent.</h1><p>Cognitive research is the long-term direction. These projects connect that ambition with systems engineering, a competitive programming foundation and a few personal interests.</p></header>
-  <section class="content-section" aria-labelledby="primary-work"><div class="section-heading"><div><span class="eyebrow">01 / Main threads</span><h2 id="primary-work">Research. Play. Precision.</h2></div></div><ProjectList projects={projects.filter((project) => project.selected)} /></section>
-  <section class="content-section" aria-labelledby="other-work"><div class="section-heading"><div><span class="eyebrow">02 / Supporting explorations</span><h2 id="other-work">The surrounding systems.</h2></div></div><ProjectList projects={projects.filter((project) => !project.selected)} /></section>
+<BaseLayout title="Work — Zang Vu" description="AELIA and Opus Client: selected research directions and systems engineering by Zang Vu.">
+  <div class="breadcrumb" aria-label="Breadcrumb"><a href="/">zvwgvx.com</a><span>&gt;</span><span>work</span></div>
+  <header class="paper-front">
+    <p class="kicker">Project archive // Research &amp; engineering</p>
+    <h1>Work, with intent.</h1>
+    <p class="paper-authors"><strong>Giang Truong Vu</strong> <span style="color:var(--muted)">(Zang Vu / @zvwgvx)</span></p>
+    <p style="max-width:68ch;color:var(--muted)">Cognitive research is the long-term direction. These two living tracks connect that research ambition with client and systems engineering.</p>
+  </header>
+
+  <div class="journal-layout">
+    <div class="journal-main">
+      <section class="content-section" id="primary-work" aria-labelledby="primary-work-title">
+        <div class="section-head">
+          <div class="section-head-left"><span class="section-index">01</span><h2 id="primary-work-title">Selected projects</h2></div>
+        </div>
+        <ProjectList projects={projects} />
+      </section>
+    </div>
+
+    <aside class="side-column" aria-label="Work archive summary">
+      <div class="side-block side-box">
+        <h2 class="side-title">Contents</h2>
+        <ol class="side-list">
+          <li><a href="#primary-work"><span class="side-index-num">01</span> Selected projects ({projects.length})</a></li>
+        </ol>
+      </div>
+      <div class="side-block">
+        <h2 class="side-title">Quick links</h2>
+        <ul class="side-list">
+          <li><a href="/work/aelia/">AELIA overview →</a></li>
+          <li><a href="/work/opusmc/">Opus Client →</a></li>
+          <li><a href="/cv/">Formal CV →</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
 </BaseLayout>

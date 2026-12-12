@@ -3,10 +3,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="Page not found — zvwgvx">
-  <header class="page-intro">
-    <span class="eyebrow">404 / not found</span>
+  <div class="breadcrumb" aria-label="Breadcrumb"><a href="/">zvwgvx.com</a><span>&gt;</span><span>404</span></div>
+  <header class="paper-front">
+    <p class="kicker">Error 404 // Document not found</p>
     <h1>Page not found.</h1>
-    <p>The requested page does not exist or may have moved.</p>
-    <div class="hero-links"><a href="/">Back to home ↗</a><a href="/work/">Explore work ↗</a></div>
+    <p style="max-width:60ch;color:var(--muted)">The requested page does not exist or may have moved.</p>
+    <div class="bracket-links"><a href="/">[← Return to overview]</a><a href="/work/">[Work archive →]</a></div>
   </header>
 </BaseLayout>

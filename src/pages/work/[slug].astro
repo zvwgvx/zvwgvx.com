@@ -14,40 +14,86 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const peers = projects.filter((item) => item.slug !== project.slug && item.selected);
 ---
 
 <BaseLayout title={project.name + " — Zang Vu"} description={project.description}>
-  <article>
-    <header class="detail-hero">
-      <a href="/work/" class="back-link">← All work</a>
-      <h1>{project.name}</h1>
-      <p class="detail-subtitle">{project.label}</p>
-      <p class="detail-description">{project.description}</p>
-      <div class="detail-meta">
-        <div><span class="detail-field-label">Field</span><strong>{project.category}</strong></div>
-        <div><span class="detail-field-label">Affiliation</span><strong>{project.affiliation}</strong></div>
+  <div class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">zvwgvx.com</a><span>&gt;</span><a href="/work/">work</a><span>&gt;</span><span>{project.slug}</span>
+  </div>
 
-      </div>
-    </header>
-    <section class="detail-section" aria-labelledby="overview">
-      <h2 id="overview">Overview</h2>
-      {project.introduction.map((paragraph) => <p>{paragraph}</p>)}
-    </section>
-    <section class="detail-section" aria-labelledby="areas">
-      <h2 id="areas">Areas of focus</h2>
-      <ul class="focus-list">
-        {project.areas.map((area) => <li>{area}</li>)}
-      </ul>
-    </section>
-    <section class="detail-section" aria-labelledby="stack">
-      <h2 id="stack">Fields & concepts</h2>
-      <div class="tag-list">{project.stack.map((item) => <span class="tag">{item}</span>)}</div>
-    </section>
-    {project.repository && (
-      <section class="detail-section" aria-labelledby="source">
-        <h2 id="source">Source & references</h2>
-        <div class="inline-links"><a class="resource-link" href={project.repository} target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>{project.website && <a class="resource-link" href={project.website} target="_blank" rel="noreferrer">Read the notebook PDF <span aria-hidden="true">↗</span></a>}</div>
+  <header class="paper-front">
+    <p class="kicker">Specification // {project.category}</p>
+    <h1>{project.name} <span style="font-size:0.58em;color:var(--muted);font-style:italic">— {project.label}</span></h1>
+    <div class="arxiv-abstract">
+      <p class="arxiv-abstract-title">Summary</p>
+      <p>{project.description}</p>
+    </div>
+    <dl class="submission-meta">
+      <div class="meta-row"><dt>Field:</dt><dd>{project.category}</dd></div>
+      <div class="meta-row"><dt>Affiliation:</dt><dd>{project.affiliation}</dd></div>
+      <div class="meta-row"><dt>Scope:</dt><dd>{project.selected ? "Primary focus track" : "Supporting / exploratory"}</dd></div>
+      {project.repository && (
+        <div class="meta-row"><dt>Source:</dt><dd><a href={project.repository} target="_blank" rel="noreferrer">{project.repository} ↗</a></dd></div>
+      )}
+    </dl>
+  </header>
+
+  <div class="journal-layout">
+    <article class="journal-main">
+      <section class="content-section" id="overview" aria-labelledby="overview-title">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">01</span><h2 id="overview-title">Overview &amp; rationale</h2></div></div>
+        {project.introduction.map((paragraph) => <p style="max-width:68ch;color:var(--ink)">{paragraph}</p>)}
+        {project.slug === "aelia" && (
+          <div class="notice">
+            <strong>Methodological clarification.</strong> Experimental computational models in AELIA study mechanisms of identity continuity, memory and affective appraisal; they make no claim of sentience or consciousness.
+          </div>
+        )}
       </section>
-    )}
-  </article>
+
+      <section class="content-section" id="areas" aria-labelledby="areas-title">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">02</span><h2 id="areas-title">Areas of focus</h2></div></div>
+        <ul class="focus-list">
+          {project.areas.map((area) => <li>{area}</li>)}
+        </ul>
+      </section>
+
+      <section class="content-section" id="stack" aria-labelledby="stack-title">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">03</span><h2 id="stack-title">Fields &amp; concepts</h2></div></div>
+        <div class="tag-list">{project.stack.map((item) => <span class="tag">{item}</span>)}</div>
+      </section>
+
+      {project.repository && (
+        <section class="content-section" id="source" aria-labelledby="source-title">
+          <div class="section-head"><div class="section-head-left"><span class="section-index">04</span><h2 id="source-title">Source &amp; references</h2></div></div>
+          <div class="bracket-links">
+            <a href={project.repository} target="_blank" rel="noreferrer">[GitHub Repository ↗]</a>
+            {project.website && <a href={project.website} target="_blank" rel="noreferrer">[Notebook PDF ↗]</a>}
+            <a href="/work/">[← Back to all work]</a>
+          </div>
+        </section>
+      )}
+    </article>
+
+    <aside class="side-column" aria-label="Specification metadata">
+      <div class="side-block side-box">
+        <h2 class="side-title">Contents</h2>
+        <ol class="side-list">
+          <li><a href="#overview"><span class="side-index-num">01</span> Overview</a></li>
+          <li><a href="#areas"><span class="side-index-num">02</span> Areas of focus</a></li>
+          <li><a href="#stack"><span class="side-index-num">03</span> Fields &amp; concepts</a></li>
+          {project.repository && <li><a href="#source"><span class="side-index-num">04</span> Source links</a></li>}
+        </ol>
+      </div>
+      <div class="side-block">
+        <h2 class="side-title">Primary records</h2>
+        <ul class="side-list">
+          {peers.map((peer) => (
+            <li><a href={`/work/${peer.slug}/`}>{peer.name} →</a></li>
+          ))}
+          <li><a href="/work/">All work index →</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
 </BaseLayout>

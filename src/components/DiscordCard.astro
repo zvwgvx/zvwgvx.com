@@ -1,0 +1,112 @@
+---
+interface Props {
+  uid?: string;
+  username?: string;
+  displayName?: string;
+  guildTag?: string;
+}
+
+const {
+  uid = "1320303839701897230",
+  username = "zvwgvx",
+  displayName = "jiang wu",
+  guildTag = "IOI"
+} = Astro.props;
+---
+
+<aside class="side-block discord-card" data-discord-card data-discord-uid={uid} aria-label="Discord user record">
+  <div class="discord-card-head">
+    <span class="discord-card-label">Discord // User</span>
+    <span class="discord-guild-tag" data-discord-clan>
+      <img src="/images/discord-clan-ioi.png" alt="" width="12" height="12" loading="lazy" />
+      <span>{guildTag}</span>
+    </span>
+  </div>
+
+  <div class="discord-card-body">
+    <img
+      class="discord-avatar"
+      data-discord-avatar
+      src="/images/discord-avatar.png"
+      alt={`Discord avatar for ${displayName} (@${username})`}
+      width="48"
+      height="48"
+      loading="lazy"
+    />
+    <div class="discord-identity">
+      <strong class="discord-name" data-discord-name>{displayName}</strong>
+      <span class="discord-handle" data-discord-handle>@{username}</span>
+      <span class="discord-status" data-discord-status>
+        <span class="discord-dot" data-discord-dot aria-hidden="true"></span>
+        <span data-discord-status-text>{uid}</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="discord-card-foot">
+    <a href={`https://discord.com/users/${uid}`} target="_blank" rel="noreferrer">[Profile ↗]</a>
+    <button type="button" class="discord-copy-btn" data-copy-uid={uid}>[Copy UID]</button>
+  </div>
+</aside>
+
+<script>
+  const cards = document.querySelectorAll<HTMLElement>("[data-discord-card]");
+  cards.forEach((card) => {
+    const uid = card.dataset.discordUid;
+    if (!uid) return;
+
+    const copyBtn = card.querySelector<HTMLButtonElement>("[data-copy-uid]");
+    copyBtn?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(uid);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = "[Copied ✓]";
+        window.setTimeout(() => {
+          copyBtn.textContent = orig ?? "[Copy UID]";
+        }, 1600);
+      } catch {
+        copyBtn.textContent = uid;
+      }
+    });
+
+    const nameEl = card.querySelector<HTMLElement>("[data-discord-name]");
+    const handleEl = card.querySelector<HTMLElement>("[data-discord-handle]");
+    const statusTextEl = card.querySelector<HTMLElement>("[data-discord-status-text]");
+    const dotEl = card.querySelector<HTMLElement>("[data-discord-dot]");
+    const avatarEl = card.querySelector<HTMLImageElement>("[data-discord-avatar]");
+
+    // Progressive lookup for fresh display name / avatar without overwriting static copy on error
+    fetch(`https://japi.rest/discord/v1/user/${uid}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        const user = payload?.data;
+        if (!user) return;
+        if (nameEl && user.global_name) nameEl.textContent = user.global_name;
+        if (handleEl && user.username) handleEl.textContent = `@${user.username}`;
+        if (avatarEl && user.avatar) {
+          avatarEl.src = `https://cdn.discordapp.com/avatars/${uid}/${user.avatar}.png?size=160`;
+        }
+      })
+      .catch(() => {});
+
+    // Optional live presence check via Lanyard if user joins Lanyard monitoring
+    fetch(`https://api.lanyard.rest/v1/users/${uid}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (!payload?.success || !payload.data) return;
+        const st = payload.data.discord_status as string | undefined;
+        if (st && dotEl && statusTextEl) {
+          dotEl.dataset.state = st;
+          const labels: Record<string, string> = {
+            online: "Online",
+            idle: "Idle",
+            dnd: "Do Not Disturb",
+            offline: "Offline"
+          };
+          const act = payload.data.activities?.find((a: { type?: number; name?: string }) => a.type === 0 || a.type === 4);
+          statusTextEl.textContent = act?.name && st !== "offline" ? `${labels[st] ?? st} · ${act.name}` : (labels[st] ?? st);
+        }
+      })
+      .catch(() => {});
+  });
+</script>

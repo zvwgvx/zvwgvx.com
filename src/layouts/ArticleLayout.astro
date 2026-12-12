@@ -13,13 +13,31 @@ const { frontmatter } = Astro.props;
 ---
 
 <BaseLayout title={frontmatter.title + " — Zang Vu"} description={frontmatter.description}>
-  <article>
-    <header class="page-intro">
-      <a href="/writing/" class="back-link">← All writing</a>
-      <h1>{frontmatter.title}</h1>
-      <p>{frontmatter.description}</p>
-      <p class="mono" style="font-size:11px;margin-top:15px;color:var(--soft)">{frontmatter.date} · Note</p>
-    </header>
-    <div class="prose"><slot /></div>
-  </article>
+  <div class="breadcrumb" aria-label="Breadcrumb"><a href="/">zvwgvx.com</a><span>&gt;</span><a href="/writing/">writing</a><span>&gt;</span><span>{frontmatter.date}</span></div>
+  <header class="paper-front">
+    <p class="kicker">Working note // {frontmatter.date}</p>
+    <h1>{frontmatter.title}</h1>
+    <p style="max-width:68ch;font:16.5px/1.68 var(--serif);color:var(--muted)">{frontmatter.description}</p>
+  </header>
+
+  <div class="journal-layout">
+    <article class="journal-main prose"><slot /></article>
+    <aside class="side-column" aria-label="Note metadata">
+      <div class="side-block side-box">
+        <h2 class="side-title">Metadata</h2>
+        <dl class="side-meta">
+          <div><dt>Date</dt><dd>{frontmatter.date}</dd></div>
+          <div><dt>Author</dt><dd>Giang Truong Vu (@zvwgvx)</dd></div>
+          <div><dt>Archive</dt><dd>Research notebook</dd></div>
+        </dl>
+      </div>
+      <div class="side-block">
+        <h2 class="side-title">Index</h2>
+        <ul class="side-list">
+          <li><a href="/writing/">All notes →</a></li>
+          <li><a href="/work/">Work &amp; research →</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
 </BaseLayout>

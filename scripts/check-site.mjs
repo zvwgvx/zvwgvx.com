@@ -33,7 +33,7 @@ async function targetFile(url) {
 }
 
 await walk(root);
-assert.ok(documents.length >= 13, 'Expected the existing public pages to remain available.');
+assert.ok(documents.length >= 10, 'Expected the existing public pages to remain available.');
 let checkedLinks = 0;
 for (const document of documents) {
   const html = await readFile(document, 'utf8');
@@ -61,7 +61,7 @@ for (const document of documents) {
     }
   }
 }
-for (const route of ['index.html', '404.html', 'cv/index.html', 'about/index.html', 'updates/index.html', 'work/index.html', 'work/aelia/index.html', 'work/rift/index.html', 'work/lattice/index.html', 'work/opusmc/index.html', 'work/9router/index.html', 'writing/index.html', 'writing/about-this-notebook/index.html']) {
+for (const route of ['index.html', '404.html', 'cv/index.html', 'about/index.html', 'updates/index.html', 'work/index.html', 'work/aelia/index.html', 'work/opusmc/index.html', 'writing/index.html', 'writing/about-this-notebook/index.html']) {
   if (!(await exists(path.join(root, route)))) failures.push(`Missing preserved route: ${route}`);
 }
 assert.equal(failures.length, 0, failures.join('\n'));

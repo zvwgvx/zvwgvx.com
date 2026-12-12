@@ -1,14 +1,86 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import DiscordCard from "../components/DiscordCard.astro";
 import { education, practice } from "../data/profile";
 ---
 
 <BaseLayout title="About — Zang Vu" description="Zang Vu / zvwgvx: an Informatics student working toward cognitive research, with interests in identity, memory, systems and competitive programming.">
-  <header class="page-intro"><span class="eyebrow">A person, not just a project list</span><h1>Hi, I’m Zang.</h1><p>Also Jiang, or <strong>zvwgvx</strong> online. I’m an Informatics student in Vietnam, a builder by habit, and someone who keeps coming back to a question: how does a mind become itself?</p></header>
-  <section class="section-block"><h2>The main thread: cognitive research</h2><p>My long-term goal is to become a <strong>cognitive researcher</strong>. I’m drawn to cognition, persistent identity, memory, affect and the models that let an entity understand itself, its world and other people.</p><p><a href="/work/aelia/">AELIA</a> at SENTIA Lab is my flagship research direction. I explore how an artificial entity might develop continuity over time: autobiographical memory, beliefs, self and world models, affective appraisal and social relationships. These are experimental computational models, not claims of consciousness.</p><p>Engineering matters to me because it gives abstract questions somewhere to live. <a href="/work/lattice/">Lattice</a> is another part of that curiosity, focused on peer-to-peer infrastructure and distributed coordination.</p></section>
-  <section class="section-block"><h2>Learning to think precisely</h2><p>Mathematics and competitive programming are part of my foundation. I enjoy the space between an elegant idea and an implementation that actually works under pressure.</p><p>My <a href="/work/icpc-notebook/">ICPC team notebook</a> was prepared for the 2025 Vietnam National Contest. Academic awards, contest results and the Codeforces Expert distinction are preserved in the <a href="/cv/#honors">full honors record</a>.</p>{education.map((entry) => <div class="cv-entry"><span class="cv-key">{entry.period}</span><div class="cv-value"><strong>{entry.school}</strong><p>{entry.detail}</p><p>{entry.note}</p></div></div>)}</section>
-  <section class="section-block"><h2>What I work with</h2><p>I use different tools for different questions: contest implementations, agent experiments, infrastructure and interactive clients. My technical practice keeps evolving with the work.</p>{practice.map((group) => <div class="cv-entry"><span class="cv-key">{group.context}</span><div class="cv-value"><strong>{group.title}</strong><p>{group.tools.join(" · ")}</p></div></div>)}</section>
-  <section class="section-block"><h2>Outside the main thread</h2><p>Minecraft is the only game I play — mostly competitive ranked Bedwars and Bedfight, with occasional relaxed play on modern servers. That interest led me to <a href="/work/opusmc/">Opus Client</a>, where I can turn the experience of being a player into client and runtime engineering. I also want to explore AI-assisted modules as a future direction.</p><p>Security research and CTFs are side interests. Through <a href="/work/rift/">RiFT</a>, I explore program analysis and AI-assisted tools in ethical, controlled and explicitly authorized environments.</p><p>Crypto trading and lawful mining are my primary side income, helping fund the research and projects I care about. Scholarships and competition prizes are a welcome bonus rather than something I count on.</p></section>
-  <section class="section-block"><h2>People & places</h2><div class="inline-links"><a href="https://sentialab.org" target="_blank" rel="noreferrer">SENTIA Lab ↗</a><a href="https://github.com/opusclient" target="_blank" rel="noreferrer">Opus Client ↗</a><a href="https://github.com/RiFT-Research" target="_blank" rel="noreferrer">RiFT Research ↗</a></div></section>
-  <section class="section-block"><h2>Compare notes</h2><p>For a conversation about cognition, thoughtful engineering or an interesting question, reach me at <a href="mailto:zvwgvx@gmail.com">zvwgvx@gmail.com</a>.</p><div class="inline-links"><a href="https://github.com/zvwgvx" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/zvwgvx" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://codeforces.com/profile/zvwg.vx" target="_blank" rel="noreferrer">Codeforces @zvwg.vx ↗</a><a href="/cv/">Formal CV ↗</a></div></section>
+  <div class="breadcrumb" aria-label="Breadcrumb"><a href="/">zvwgvx.com</a><span>&gt;</span><span>about</span></div>
+  <header class="paper-front">
+    <p class="kicker">Author note // Person behind the work</p>
+    <h1>Hi, I’m Zang.</h1>
+    <p style="max-width:68ch;font:17.5px/1.65 var(--serif);color:var(--muted)">Also Jiang, or <strong>zvwgvx</strong> online. I’m an Informatics student in Vietnam, a systems builder by habit, and someone who keeps coming back to one question: how does a mind become itself?</p>
+  </header>
+
+  <div class="journal-layout">
+    <div class="journal-main">
+      <section class="content-section" id="main-thread">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">01</span><h2>The main thread: cognitive research</h2></div></div>
+        <p style="max-width:68ch">My long-term goal is to become a <strong>cognitive researcher</strong>. I’m drawn to cognition, persistent identity, memory, affect and the models that let an entity understand itself, its world and other people.</p>
+        <p style="max-width:68ch"><a href="/work/aelia/">AELIA</a> at SENTIA Lab is my flagship research direction. I explore how an artificial entity might develop continuity over time: autobiographical memory, beliefs, self and world models, affective appraisal and social relationships.</p>
+        <div class="notice"><strong>Clarification.</strong> AELIA studies experimental computational models of cognition; it makes no claim of consciousness. Engineering matters to me because it gives abstract questions somewhere rigorous to live.</div>
+      </section>
+
+      <section class="content-section" id="thinking">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">02</span><h2>Learning to think precisely</h2></div></div>
+        <p style="max-width:68ch">Mathematics and competitive programming are part of my foundation: the space between an elegant mathematical idea and an implementation that holds under contest pressure.</p>
+        <p style="max-width:68ch">Academic awards, ICPC and Olympiad contest results, and the Codeforces Expert distinction are preserved in the <a href="/cv/#honors">full honors record</a>.</p>
+        <div class="cv-block-list">
+          {education.map((entry) => (
+            <div class="cv-entry">
+              <span class="cv-key">{entry.period}</span>
+              <div class="cv-value"><strong>{entry.school}</strong><p>{entry.detail}</p><p>{entry.note}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="content-section" id="practice">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">03</span><h2>What I work with</h2></div></div>
+        <ol class="protocol-list">
+          {practice.map((group) => (
+            <li>
+              <span class="protocol-num">{group.number}</span>
+              <div><strong>{group.title}</strong><span class="protocol-context">{group.context}</span></div>
+              <div class="protocol-tools">{group.description}<span>{group.tools.join(" · ")}</span></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="content-section" id="outside">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">04</span><h2>Outside the main thread</h2></div></div>
+        <p style="max-width:68ch">Minecraft is the only game I play — mostly competitive ranked Bedwars and Bedfight, with occasional relaxed play on modern servers. That interest led me to <a href="/work/opusmc/">Opus Client</a>, turning the perspective of a player into client and runtime engineering, with AI-assisted modules as a future direction.</p>
+        <p style="max-width:68ch">Security research and CTFs are side interests (<a href="https://app.hackthebox.com/users/419142" target="_blank" rel="noreferrer">Hack The Box @zvwgvx ↗</a>, Level 31 · Skilled I), exploring program analysis and security boundaries in ethical, controlled and explicitly authorized environments.</p>
+        <p style="max-width:68ch">Crypto trading and lawful mining are my primary side income, helping fund the research and projects I care about. Scholarships and competition prizes are a welcome bonus rather than something I count on.</p>
+      </section>
+
+      <section class="content-section" id="contact">
+        <div class="section-head"><div class="section-head-left"><span class="section-index">05</span><h2>Compare notes</h2></div></div>
+        <p style="max-width:68ch">For a conversation about cognition, thoughtful engineering or an interesting question, reach me at <a href="mailto:zvwgvx@gmail.com">zvwgvx@gmail.com</a>.</p>
+        <div class="bracket-links"><a href="mailto:zvwgvx@gmail.com">[zvwgvx@gmail.com ↗]</a><a href="https://discord.com/users/1320303839701897230" target="_blank" rel="noreferrer">[Discord @zvwgvx ↗]</a><a href="https://github.com/zvwgvx" target="_blank" rel="noreferrer">[GitHub ↗]</a><a href="https://www.linkedin.com/in/zvwgvx" target="_blank" rel="noreferrer">[LinkedIn ↗]</a><a href="https://codeforces.com/profile/zvwg.vx" target="_blank" rel="noreferrer">[Codeforces @zvwg.vx ↗]</a><a href="/cv/">[Formal CV →]</a></div>
+      </section>
+    </div>
+
+    <aside class="side-column" aria-label="About index">
+      <div class="side-block side-box">
+        <h2 class="side-title">Contents</h2>
+        <ol class="side-list">
+          <li><a href="#main-thread"><span class="side-index-num">01</span> Cognitive research</a></li>
+          <li><a href="#thinking"><span class="side-index-num">02</span> Precise thinking</a></li>
+          <li><a href="#practice"><span class="side-index-num">03</span> Technical practice</a></li>
+          <li><a href="#outside"><span class="side-index-num">04</span> Outside main thread</a></li>
+          <li><a href="#contact"><span class="side-index-num">05</span> Compare notes</a></li>
+        </ol>
+      </div>
+      <DiscordCard />
+      <div class="side-block">
+        <h2 class="side-title">Affiliations</h2>
+        <ul class="side-list">
+          <li><a href="https://sentialab.org" target="_blank" rel="noreferrer">SENTIA Lab ↗</a></li>
+          <li><a href="https://github.com/opusclient" target="_blank" rel="noreferrer">Opus Client ↗</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
 </BaseLayout>
