@@ -4,9 +4,14 @@ import { projects } from "../data/projects";
 import { formatPeriod, honors } from "../data/updates";
 import { education, practice, researchQuestions } from "../data/profile";
 
-const recentHonors = honors.slice(0, 6);
+const ioaiHonor = honors.find((honor) => honor.title.includes("Vietnam IOAI"));
+const recentHonors = honors.filter((honor) => honor !== ioaiHonor).slice(0, 5);
 const cfDistinction = honors.find((honor) => honor.title.includes("Codeforces Expert"));
-const ledgerHonors = cfDistinction ? [...recentHonors, cfDistinction] : recentHonors;
+const ledgerHonors = [
+  ...(ioaiHonor ? [ioaiHonor] : []),
+  ...recentHonors,
+  ...(cfDistinction ? [cfDistinction] : [])
+];
 const datedHonors = honors.filter((honor) => honor.period).length;
 const primary = ["aelia", "opusmc"].map((slug) => projects.find((project) => project.slug === slug)!);
 const domainCode: Record<string, string> = {
@@ -47,7 +52,7 @@ const domainCode: Record<string, string> = {
       </div>
       <div class="meta-row">
         <dt>Benchmarks:</dt>
-        <dd>Provincial Informatics 1st Prize (VOI Team Selection, 2026) · Vietnam IOAI National Selection (2026) · ICPC Vietnam National Honorable Mention (2025)</dd>
+        <dd>Vietnam IOAI TST (National Selection Test, 2026) · Provincial Informatics 1st Prize (VOI Team Selection, 2026) · ICPC Vietnam National Honorable Mention (2025)</dd>
       </div>
       <div class="meta-row">
         <dt>Ratings &amp; CTF:</dt>
@@ -247,7 +252,7 @@ const domainCode: Record<string, string> = {
           <div><dt>Name</dt><dd>Giang Truong Vu (Zang Vu)</dd></div>
           <div><dt>Primary goal</dt><dd>Cognitive Researcher</dd></div>
           <div><dt>Affiliation</dt><dd>Luong Van Tuy Gifted HS</dd></div>
-          <div><dt>Competitive</dt><dd>Provincial Informatics 1st Prize · IOAI Selection · ICPC Hon. Mention</dd></div>
+          <div><dt>Competitive</dt><dd>Vietnam IOAI TST · Provincial Informatics 1st Prize · ICPC Hon. Mention</dd></div>
           <div><dt>Online IDs</dt><dd><a href="https://codeforces.com/profile/zvwg.vx" target="_blank" rel="noreferrer">CF @zvwg.vx</a> · <a href="https://profile.hackthebox.com/profile/01a1b13d-b5c7-735f-b522-73951b2c7a3a" target="_blank" rel="noreferrer">HTB Lv. 31</a> · <a href="https://discord.com/users/1320303839701897230" target="_blank" rel="noreferrer">Discord</a></dd></div>
         </dl>
       </div>

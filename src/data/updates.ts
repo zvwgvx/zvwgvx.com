@@ -49,7 +49,7 @@ export const honors: Honor[] = [
   {
     period: "2026-05",
     category: "Selection",
-    title: "National Selection Test Participant — Vietnam IOAI"
+    title: "National Selection Test Participant — Vietnam IOAI (IOAI TST)"
   },
   {
     period: "2026-04",
